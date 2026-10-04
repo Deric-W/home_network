@@ -8,7 +8,7 @@
   config = {
     services.nextcloud = {
       enable = true;
-      package = pkgs.nextcloud34;
+      package = pkgs.nextcloud35;
       hostName = "nextcloud.thetwins.xyz";
       https = true;
       maxUploadSize = "16G";
@@ -16,7 +16,7 @@
       autoUpdateApps.enable = false;
       extraAppsEnable = true;
       extraApps = {
-        inherit (pkgs.nextcloud34Packages.apps)
+        inherit (pkgs.nextcloud35Packages.apps)
           calendar
           contacts
           forms
