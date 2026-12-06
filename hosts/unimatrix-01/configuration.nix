@@ -45,6 +45,7 @@
         dates = "weekly";
         options = "--delete-older-than 30d";
       };
+      buildLogRetention = "30d";
       registry = lib.mapAttrs (_: value: { flake = value; }) inputs;
     };
 

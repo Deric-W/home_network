@@ -6,7 +6,7 @@
       recommendedProxySettings = true;
       recommendedTlsSettings = true;
       recommendedGzipSettings = true;
-      appendConfig = "worker_processes auto;";
+      workerProcesses = "auto";
     };
   };
 }

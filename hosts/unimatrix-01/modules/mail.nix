@@ -7,15 +7,9 @@
     systemDomain = "thetwins.xyz";
     systemName = "The Twins";
     fqdn = "thetwins.xyz";
-    enableImap = true;
-    enableImapSsl = true;
-    enableSubmission = true;
-    enableSubmissionSsl = true;
-    enableManageSieve = true;
     hierarchySeparator = "/";
     indexDir = "/var/lib/dovecot/indices";
     useUTF8FolderNames = true;
-    localDnsResolver = false;   # handled by networking
     openFirewall = true;
     accounts = {
       "generic@thetwins.xyz" = {
@@ -26,6 +20,11 @@
           "postmaster@thetwins.xyz"
         ];
       };
+    };
+    listeners = {
+      submissions.enable = true;
+      imaps.enable = true;
+      manageSieve.enable = true;
     };
     x509.useACMEHost = config.mailserver.fqdn;
     dkim = {

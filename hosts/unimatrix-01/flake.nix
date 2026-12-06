@@ -2,7 +2,7 @@
   description = "RPI4 home server";
 
   inputs = {
-    nixpkgs.url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.zst";
+    nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
     nixos-hardware = {
       url = "github:NixOS/nixos-hardware/master";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -12,7 +12,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixos-mailserver = {
-      url = "gitlab:simple-nixos-mailserver/nixos-mailserver/nixos-26.05";
+      url = "gitlab:simple-nixos-mailserver/nixos-mailserver/nixos-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -35,7 +35,7 @@
           ./configuration.nix
           nixos-hardware.nixosModules.raspberry-pi-4
           sops-nix.nixosModules.sops
-          nixos-mailserver.nixosModule
+          nixos-mailserver.nixosModules.default
           ../../services/sshd.nix
           ../../modules/remote-builders.nix
           ../../modules/users/Generic/adminUser.nix

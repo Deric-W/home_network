@@ -34,8 +34,6 @@
         dbuser = "nextcloud";
         dbhost = "/run/postgresql";
         dbname = "nextcloud";
-        adminuser = "admin";
-        adminpassFile = config.sops.secrets."nextcloud/adminpass".path;
       };
       caching = {
         apcu = true;
@@ -82,24 +80,15 @@
         "pm.min_spare_servers" = "8";
         "pm.start_servers" = "8";
       };
-      secretFile = config.sops.secrets."nextcloud/mailpass".path;
+      secretFile = config.sops.secrets."nextcloud/secret-file".path;
     };
 
-    sops.secrets = {
-      "nextcloud/adminpass" = {
+    sops.secrets."nextcloud/secret-file" = {
         owner = "nextcloud";
         group = "nextcloud";
         restartUnits = [ "nextcloud-setup.service" ];
         sopsFile = ../../../secrets/nextcloud.yaml;
       };
-
-      "nextcloud/mailpass" = {
-        owner = "nextcloud";
-        group = "nextcloud";
-        restartUnits = [ "nextcloud-setup.service" ];
-        sopsFile = ../../../secrets/nextcloud.yaml;
-      };
-    };
 
     services.nginx = {
       enable = true;
